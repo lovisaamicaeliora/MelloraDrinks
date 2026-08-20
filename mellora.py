@@ -1,3 +1,4 @@
+# Aplikasi Melliora Drinks-Navigasi Kivy
 from kivy.app import App
 from kivy.uix.screenmanager import ScreenManager, Screen
 from kivy.uix.boxlayout import BoxLayout
@@ -11,10 +12,7 @@ from kivy.metrics import dp
 Window.size = (390, 844)
 
 
-# ==========================================================
 # LOGIN
-# ==========================================================
-
 class LoginScreen(Screen):
 
     def __init__(self, **kwargs):
@@ -102,10 +100,7 @@ class LoginScreen(Screen):
             self.manager.current = "home"
 
 
-# ==========================================================
 # FUNGSI NAVIGATION
-# ==========================================================
-
 def create_navigation(screen):
 
     navigation = BoxLayout(
@@ -166,10 +161,7 @@ def create_navigation(screen):
     return navigation
 
 
-# ==========================================================
 # BERANDA
-# ==========================================================
-
 class HomeScreen(Screen):
 
     def __init__(self, **kwargs):
@@ -214,10 +206,7 @@ class HomeScreen(Screen):
         self.add_widget(layout)
 
 
-# ==========================================================
 # MENU
-# ==========================================================
-
 class MenuScreen(Screen):
 
     def __init__(self, **kwargs):
@@ -262,10 +251,7 @@ class MenuScreen(Screen):
         self.add_widget(layout)
 
 
-# ==========================================================
 # KERANJANG
-# ==========================================================
-
 class CartScreen(Screen):
 
     def __init__(self, **kwargs):
@@ -310,10 +296,7 @@ class CartScreen(Screen):
         self.add_widget(layout)
 
 
-# ==========================================================
 # AKUN
-# ==========================================================
-
 class AccountScreen(Screen):
 
     def __init__(self, **kwargs):
@@ -382,18 +365,12 @@ class AccountScreen(Screen):
         self.manager.current = "login"
 
 
-# ==========================================================
 # SCREEN MANAGER
-# ==========================================================
-
 class MelloraScreenManager(ScreenManager):
     pass
 
 
-# ==========================================================
 # APLIKASI
-# ==========================================================
-
 class MelloraDrinksApp(App):
 
     def build(self):
@@ -435,9 +412,6 @@ class MelloraDrinksApp(App):
         return manager
 
 
-# ==========================================================
 # MENJALANKAN PROGRAM
-# ==========================================================
-
 if __name__ == "__main__":
     MelloraDrinksApp().run()

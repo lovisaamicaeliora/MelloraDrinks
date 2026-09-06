@@ -1,0 +1,207 @@
+ScreenManager:
+    LoginScreen:
+        name: 'login'
+    HomeScreen:
+        name: 'home'
+
+<CustomInputBox@BoxLayout>:
+    size_hint_y: None
+    height: 46
+    padding: [12, 0, 12, 0]
+    canvas.before:
+        Color:
+            rgba: 0.93, 0.88, 0.88, 1
+        RoundedRectangle:
+            pos: (self.x - 1, self.y - 1)
+            size: (self.width + 2, self.height + 2)
+            radius: [14,]
+        Color:
+            rgba: 1, 1, 1, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [14,]
+
+<PinkGradientButton@Button>:
+    background_normal: ''
+    background_color: 0, 0, 0, 0
+    font_size: '15sp'
+    bold: True
+    color: 1, 1, 1, 1
+    canvas.before:
+        Color:
+            rgba: (1, 0.32, 0.48, 1) if self.state == 'normal' else (0.85, 0.22, 0.38, 1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [23,]
+
+<LoginScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.98, 0.94, 0.94, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: [28, 20, 28, 25]
+        spacing: 12
+
+        # PENGGANJAL ATAS (Mendorong Logo dan Seluruh Elemen ke Bawah)
+        Widget:
+            size_hint_y: None
+            height: 70
+        
+
+        # LOGO FOTO
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: None
+            height: 120
+
+            Image:
+                source: 'logo.png'
+                allow_stretch: True
+                keep_ratio: True
+                size_hint_y: None
+                height: 200
+
+        # SPACER ANTARA LOGO & FORM
+        Widget:
+            size_hint_y: None
+            height: 20
+
+        # TULISAN WELCOME BACK
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: None
+            height: 48
+            spacing: 2
+
+            Label:
+                text: "Welcome Back!"
+                font_size: '18sp'
+                bold: True
+                color: 0.15, 0.15, 0.15, 1
+                halign: 'left'
+                text_size: self.size
+
+            Label:
+                text: "Login to continue"
+                font_size: '11sp'
+                color: 0.55, 0.55, 0.55, 1
+                halign: 'left'
+                text_size: self.size
+
+        # INPUT EMAIL
+        CustomInputBox:
+            TextInput:
+                id: email_input
+                hint_text: "Email (@gmail.com)"
+                multiline: False
+                font_size: '12sp'
+                background_normal: ''
+                background_active: ''
+                padding: [5, 14, 5, 14]
+                cursor_color: 1, 0.32, 0.48, 1
+
+        # INPUT PASSWORD
+        CustomInputBox:
+            TextInput:
+                id: password_input
+                hint_text: "Password"
+                password: True
+                multiline: False
+                font_size: '12sp'
+                background_normal: ''
+                background_active: ''
+                padding: [5, 14, 5, 14]
+                cursor_color: 1, 0.32, 0.48, 1
+
+        Label:
+            text: "Forgot Password?"
+            font_size: '10sp'
+            color: 0.95, 0.3, 0.45, 1
+            bold: True
+            size_hint_y: None
+            height: 18
+            halign: 'right'
+            text_size: self.size
+
+        Label:
+            text: root.error_message
+            font_size: '10sp'
+            color: 0.9, 0.1, 0.1, 1
+            bold: True
+            size_hint_y: None
+            height: 16
+
+        PinkGradientButton:
+            text: "Login"
+            size_hint_y: None
+            height: 46
+            on_release: root.validate_login(email_input.text, password_input.text)
+
+        BoxLayout:
+            orientation: 'vertical'
+            spacing: 8
+            padding: [0, 8, 0, 0]
+
+            Label:
+                text: "- or continue with -"
+                font_size: '10sp'
+                color: 0.6, 0.6, 0.6, 1
+
+            AnchorLayout:
+                anchor_x: 'center'
+                size_hint_y: None
+                height: 36
+                Button:
+                    text: "G"
+                    font_size: '16sp'
+                    bold: True
+                    color: 0.85, 0.2, 0.2, 1
+                    size_hint: None, None
+                    size: 36, 36
+                    background_normal: ''
+                    background_color: 0, 0, 0, 0
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        Ellipse:
+                            pos: self.pos
+                            size: self.size
+
+        Widget:
+
+<HomeScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.98, 0.94, 0.94, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 30
+        spacing: 20
+
+        Label:
+            text: "BERANDA MELLORA"
+            font_size: '18sp'
+            bold: True
+            color: 0.95, 0.3, 0.45, 1
+
+        Label:
+            text: "Selamat Datang di Mellora Drinks!"
+            font_size: '13sp'
+            color: 0.2, 0.2, 0.2, 1
+
+        PinkGradientButton:
+            text: "Keluar"
+            size_hint_y: None
+            height: 42
+            on_release: root.manager.current = 'login'
